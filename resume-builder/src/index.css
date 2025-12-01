@@ -287,12 +287,37 @@ body {
   @apply transition-all duration-300 ease-in-out;
 }
 
-/* Print styles for resume */
+/* Print and PDF export styles */
 @media print {
-  .resume-preview {
+  /* Hide everything except the resume */
+  body * {
+    visibility: hidden;
+  }
+  
+  #resume-preview,
+  #resume-preview * {
+    visibility: visible;
+  }
+  
+  #resume-preview {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
     box-shadow: none;
     margin: 0;
     padding: 0.5in;
   }
+  
+  .resume-preview-container {
+    zoom: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* PDF capture mode - removes scaling temporarily */
+.pdf-capture-mode .resume-preview-container {
+  zoom: 1 !important;
+  transform: none !important;
 }
 

@@ -1,19 +1,42 @@
+import { useState } from 'react';
 import { useResume } from '@/context/ResumeContext';
+import { exportResumeAsPDF } from '@/utils/pdfExport';
 import { 
   FileDown, 
   RefreshCw, 
   Settings, 
   Sparkles,
   FileText,
-  Moon
+  Moon,
+  Loader2,
+  Check
 } from 'lucide-react';
 
 export function Header() {
   const { loadSampleData, state } = useResume();
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportSuccess, setExportSuccess] = useState(false);
 
-  const handleExport = () => {
-    // For MVP, we'll just trigger print dialog
-    window.print();
+  const handleExport = async () => {
+    if (isExporting) return;
+    
+    setIsExporting(true);
+    setExportSuccess(false);
+    
+    try {
+      // Get the user's name for the filename
+      const fullName = state.resume.personalInfo.fullName;
+      await exportResumeAsPDF(fullName || undefined);
+      
+      // Show success state briefly
+      setExportSuccess(true);
+      setTimeout(() => setExportSuccess(false), 2000);
+    } catch (error) {
+      console.error('Export failed:', error);
+      alert('Failed to export PDF. Please try again.');
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   return (
@@ -69,12 +92,32 @@ export function Header() {
           <span>Generate</span>
         </button>
         
-        <button onClick={handleExport} className="btn-primary text-xs" title="Export PDF">
-          <FileDown size={14} />
-          <span>Export</span>
+        <button 
+          onClick={handleExport} 
+          disabled={isExporting}
+          className={`btn-primary text-xs min-w-[100px] ${
+            exportSuccess ? 'bg-accent-secondary hover:bg-accent-secondary' : ''
+          }`}
+          title="Export as PDF"
+        >
+          {isExporting ? (
+            <>
+              <Loader2 size={14} className="animate-spin" />
+              <span>Exporting...</span>
+            </>
+          ) : exportSuccess ? (
+            <>
+              <Check size={14} />
+              <span>Downloaded!</span>
+            </>
+          ) : (
+            <>
+              <FileDown size={14} />
+              <span>Export PDF</span>
+            </>
+          )}
         </button>
       </div>
     </header>
   );
 }
-
