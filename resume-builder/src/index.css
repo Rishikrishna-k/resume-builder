@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for the dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #161b22;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #30363d #161b22;
+}
+
+/* Base styles */
+html {
+  font-size: 16px;
+}
+
+body {
+  @apply bg-bg-primary text-text-primary font-body antialiased;
+  overflow: hidden;
+}
+
+/* Focus styles */
+*:focus {
+  @apply outline-none;
+}
+
+*:focus-visible {
+  @apply ring-2 ring-accent-primary ring-offset-2 ring-offset-bg-primary;
+}
+
+/* Custom component utilities */
+@layer components {
+  /* Panel styles */
+  .panel {
+    @apply bg-bg-secondary border border-border-default rounded-lg;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-border-default flex items-center justify-between;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold text-text-primary font-display tracking-wide uppercase;
+  }
+
+  .panel-body {
+    @apply p-4;
+  }
+
+  /* Form styles */
+  .form-group {
+    @apply mb-4;
+  }
+
+  .form-label {
+    @apply block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider;
+  }
+
+  .form-input {
+    @apply w-full px-3 py-2 bg-bg-tertiary border border-border-default rounded-md 
+           text-text-primary text-sm placeholder-text-muted
+           focus:border-accent-primary focus:ring-1 focus:ring-accent-primary
+           transition-colors duration-150;
+  }
+
+  .form-textarea {
+    @apply form-input resize-none;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           text-sm font-medium rounded-md transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-primary text-white hover:bg-accent-primary/90 
+           focus:ring-accent-primary;
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-tertiary text-text-primary border border-border-default
+           hover:bg-bg-elevated hover:border-border-default/80
+           focus:ring-border-default;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-text-secondary hover:text-text-primary 
+           hover:bg-bg-tertiary focus:ring-border-default;
+  }
+
+  .btn-danger {
+    @apply btn bg-accent-danger/10 text-accent-danger border border-accent-danger/30
+           hover:bg-accent-danger/20 focus:ring-accent-danger;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-md text-text-secondary hover:text-text-primary 
+           hover:bg-bg-tertiary transition-colors duration-150;
+  }
+
+  /* Section card */
+  .section-card {
+    @apply bg-bg-tertiary/50 border border-border-muted rounded-lg p-4 mb-4
+           hover:border-border-default transition-colors duration-150;
+  }
+
+  .section-card-header {
+    @apply flex items-center justify-between mb-3 pb-2 border-b border-border-muted;
+  }
+
+  .section-card-title {
+    @apply text-sm font-semibold text-text-primary;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-full;
+  }
+
+  .badge-primary {
+    @apply badge bg-accent-primary/20 text-accent-primary;
+  }
+
+  .badge-secondary {
+    @apply badge bg-bg-elevated text-text-secondary;
+  }
+
+  /* Divider */
+  .divider {
+    @apply h-px bg-border-default my-4;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    @apply absolute z-50 px-2 py-1 text-xs font-medium text-white bg-bg-elevated 
+           rounded shadow-lg pointer-events-none;
+  }
+}
+
+/* Resume preview styles - for the PDF-like preview */
+@layer components {
+  .resume-preview-container {
+    @apply relative flex-shrink-0;
+    /* Use zoom instead of transform for better accessibility */
+    zoom: 0.65;
+  }
+
+  .resume-preview {
+    @apply bg-white text-gray-900 shadow-2xl rounded-sm;
+    font-family: 'Source Sans Pro', 'Helvetica Neue', sans-serif;
+    width: 8.5in;
+    min-height: 11in;
+    padding: 0.5in;
+    font-size: 10pt;
+    line-height: 1.15;
+  }
+
+  @media screen and (max-width: 1400px) {
+    .resume-preview-container {
+      zoom: 0.55;
+    }
+  }
+
+  @media screen and (max-width: 1200px) {
+    .resume-preview-container {
+      zoom: 0.45;
+    }
+  }
+
+  .resume-header {
+    @apply text-center mb-4 pb-3 border-b-2 border-gray-800;
+  }
+
+  .resume-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply text-2xl font-bold text-gray-900 mb-1 tracking-wide;
+  }
+
+  .resume-contact {
+    @apply text-xs text-gray-600 flex flex-wrap justify-center gap-x-3 gap-y-1;
+  }
+
+  .resume-section {
+    @apply mb-3;
+  }
+
+  .resume-section-title {
+    font-family: 'Source Sans Pro', sans-serif;
+    @apply text-sm font-bold text-gray-900 uppercase tracking-wider mb-2 pb-1 
+           border-b border-gray-300;
+  }
+
+  .resume-entry {
+    @apply mb-2;
+  }
+
+  .resume-entry-header {
+    @apply flex justify-between items-baseline mb-0.5;
+  }
+
+  .resume-entry-title {
+    @apply font-semibold text-gray-900;
+  }
+
+  .resume-entry-subtitle {
+    @apply text-gray-700 italic;
+  }
+
+  .resume-entry-date {
+    @apply text-gray-600 text-xs;
+  }
+
+  .resume-entry-location {
+    @apply text-gray-600 text-xs;
+  }
+
+  .resume-bullets {
+    @apply pl-4 mt-1 space-y-0.5;
+  }
+
+  .resume-bullet {
+    @apply text-gray-800 relative;
+  }
+
+  .resume-bullet::before {
+    content: '•';
+    @apply absolute -left-3 text-gray-600;
+  }
+
+  .resume-skills-row {
+    @apply flex flex-wrap gap-x-1 text-gray-800;
+  }
+
+  .resume-skills-label {
+    @apply font-semibold text-gray-900;
+  }
+}
+
+/* Chat message styles */
+@layer components {
+  .chat-message {
+    @apply p-3 rounded-lg mb-3 animate-fade-in;
+  }
+
+  .chat-message-user {
+    @apply chat-message bg-accent-primary/20 text-text-primary ml-8;
+  }
+
+  .chat-message-assistant {
+    @apply chat-message bg-bg-tertiary text-text-primary mr-8;
+  }
+
+  .chat-message-system {
+    @apply chat-message bg-accent-purple/10 text-text-secondary text-sm border border-accent-purple/20;
+  }
+}
+
+/* Animation delays for staggered effects */
+.delay-75 { animation-delay: 75ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-225 { animation-delay: 225ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-375 { animation-delay: 375ms; }
+
+/* Transitions */
+.transition-panel {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Print styles for resume */
+@media print {
+  .resume-preview {
+    box-shadow: none;
+    margin: 0;
+    padding: 0.5in;
+  }
+}
+
