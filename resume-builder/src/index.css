@@ -321,3 +321,37 @@ body {
   transform: none !important;
 }
 
+/* Resizable Panel Styles */
+[data-panel-group-direction="horizontal"] {
+  @apply flex;
+}
+
+[data-panel] {
+  @apply overflow-hidden;
+}
+
+[data-resize-handle] {
+  @apply relative flex-shrink-0;
+  touch-action: none;
+}
+
+[data-resize-handle]:hover {
+  cursor: col-resize;
+}
+
+[data-resize-handle][data-resize-handle-active] {
+  cursor: col-resize;
+}
+
+[data-resize-handle][data-resize-handle-active] > div:first-child {
+  @apply bg-accent-primary;
+}
+
+/* Resize handle hover effect */
+[data-resize-handle]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
